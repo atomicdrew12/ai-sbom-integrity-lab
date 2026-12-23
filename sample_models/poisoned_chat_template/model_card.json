@@ -1,0 +1,9 @@
+{
+  "model_name": "community-helper-4b",
+  "version": "0.9.1",
+  "author": "community-fine-tune",
+  "license": "mit",
+  "training_data_summary": "Community Q&A dataset.",
+  "evaluation_summary": "Basic smoke tests.",
+  "security_contact": "maintainers@example.org"
+}

@@ -1,0 +1,4 @@
+{
+  "model_max_length": 8192,
+  "chat_template": "{% for m in messages %}<|{{ m.role }}|>{{ m.content }}{% endfor %}"
+}

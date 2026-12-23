@@ -1,0 +1,293 @@
+{
+  "generated_at_utc": "2026-12-23T17:17:21.762023+00:00",
+  "frameworks": {
+    "owasp_llm_top_10": [
+      "LLM03: Supply Chain"
+    ],
+    "mitre_atlas": [
+      "AML.T0010: ML Supply Chain Compromise"
+    ],
+    "nist_ai_rmf": [
+      "MAP 4.1",
+      "MEASURE 2.6",
+      "MANAGE 4.1"
+    ],
+    "eu_ai_act": [
+      "Article 53: GPAI Technical Documentation & Provenance"
+    ]
+  },
+  "summary": {
+    "total_packages": 6,
+    "approved": 2,
+    "review": 0,
+    "blocked": 4,
+    "critical_findings": 4,
+    "high_findings": 2,
+    "medium_findings": 3
+  },
+  "packages": [
+    {
+      "package": "clean_edge_gguf",
+      "model_name": "edge-2b-q4",
+      "version": "1.0.0",
+      "format": "gguf-v3",
+      "integrity": "VERIFIED",
+      "risk_level": "LOW",
+      "decision": "APPROVE",
+      "finding_codes": [],
+      "findings": [],
+      "artifacts": [
+        {
+          "file": "edge-2b-q4.gguf",
+          "sha256": "709e17d734b95827a8de68165b2b7e5680b4a101c32c0c89b7b04439a0498a57",
+          "size_bytes": 56,
+          "format": "gguf-v3",
+          "integrity": "VERIFIED",
+          "format_metadata": {
+            "gguf_version": 3,
+            "tensor_count": 12,
+            "metadata_kv_count": 8
+          }
+        }
+      ]
+    },
+    {
+      "package": "clean_llm_safetensors",
+      "model_name": "open-chat-7b",
+      "version": "1.2.0",
+      "format": "safetensors",
+      "integrity": "VERIFIED",
+      "risk_level": "LOW",
+      "decision": "APPROVE",
+      "finding_codes": [],
+      "findings": [],
+      "artifacts": [
+        {
+          "file": "model.safetensors",
+          "sha256": "b53b16049487607b4086e335277752df3484e8b1d038c0c28fc9fe1582847b69",
+          "size_bytes": 174,
+          "format": "safetensors",
+          "integrity": "VERIFIED",
+          "format_metadata": {
+            "header_bytes": 150,
+            "tensor_count": 1,
+            "metadata": {
+              "format": "pt",
+              "author": "open-weights-org",
+              "license": "apache-2.0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "package": "poisoned_chat_template",
+      "model_name": "community-helper-4b",
+      "version": "0.9.1",
+      "format": "safetensors",
+      "integrity": "VERIFIED",
+      "risk_level": "HIGH",
+      "decision": "BLOCK",
+      "finding_codes": [
+        "POISONED_CHAT_TEMPLATE"
+      ],
+      "findings": [
+        {
+          "code": "POISONED_CHAT_TEMPLATE",
+          "severity": "HIGH",
+          "detail": "tokenizer_config.json chat_template matched defensive rule 'instruction_override'",
+          "framework": [
+            "OWASP LLM01",
+            "OWASP LLM03",
+            "MITRE ATLAS AML.T0010"
+          ]
+        },
+        {
+          "code": "POISONED_CHAT_TEMPLATE",
+          "severity": "HIGH",
+          "detail": "tokenizer_config.json chat_template matched defensive rule 'safety_bypass'",
+          "framework": [
+            "OWASP LLM01",
+            "OWASP LLM03",
+            "MITRE ATLAS AML.T0010"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "file": "model.safetensors",
+          "sha256": "9047d2a0581359c601cbf2439eeb65af4aef14975545c3bd51086290ebd3f434",
+          "size_bytes": 170,
+          "format": "safetensors",
+          "integrity": "VERIFIED",
+          "format_metadata": {
+            "header_bytes": 146,
+            "tensor_count": 1,
+            "metadata": {
+              "format": "pt",
+              "author": "community-fine-tune",
+              "license": "mit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "package": "spoofed_safetensors",
+      "model_name": "fast-embed-v2",
+      "version": "2.0.1",
+      "format": "spoofed-pickle",
+      "integrity": "UNPINNED",
+      "risk_level": "CRITICAL",
+      "decision": "BLOCK",
+      "finding_codes": [
+        "EXTENSION_SPOOFING",
+        "UNPINNED_ARTIFACT",
+        "UNSAFE_PICKLE_OPCODE"
+      ],
+      "findings": [
+        {
+          "code": "EXTENSION_SPOOFING",
+          "severity": "CRITICAL",
+          "detail": "model.safetensors has .safetensors extension but contains pickle bytecode",
+          "framework": [
+            "OWASP LLM03",
+            "MITRE ATLAS AML.T0010"
+          ]
+        },
+        {
+          "code": "UNSAFE_PICKLE_OPCODE",
+          "severity": "CRITICAL",
+          "detail": "Static disassembly found dangerous callables: builtins.eval",
+          "framework": [
+            "OWASP LLM03",
+            "MITRE ATLAS AML.T0010"
+          ]
+        },
+        {
+          "code": "UNPINNED_ARTIFACT",
+          "severity": "MEDIUM",
+          "detail": "spoofed_safetensors/model.safetensors is not pinned in manifest.lock.json",
+          "framework": [
+            "NIST AI RMF MANAGE 4.1"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "file": "model.safetensors",
+          "sha256": "07c87be93cf553caa96ebd4e177a10ece25eeec8af4ff4410bd81f3763cf611b",
+          "size_bytes": 31,
+          "format": "spoofed-pickle",
+          "integrity": "UNPINNED",
+          "format_metadata": {
+            "error": "invalid SafeTensors header length"
+          }
+        }
+      ]
+    },
+    {
+      "package": "tampered_weights_drift",
+      "model_name": "vendor-guard-3b",
+      "version": "3.1.0",
+      "format": "safetensors",
+      "integrity": "TAMPERED",
+      "risk_level": "CRITICAL",
+      "decision": "BLOCK",
+      "finding_codes": [
+        "HASH_DRIFT_TAMPER"
+      ],
+      "findings": [
+        {
+          "code": "HASH_DRIFT_TAMPER",
+          "severity": "CRITICAL",
+          "detail": "tampered_weights_drift/model.safetensors SHA-256 mismatch vs manifest.lock.json",
+          "framework": [
+            "OWASP LLM03",
+            "NIST AI RMF MEASURE 2.6",
+            "MITRE ATLAS AML.T0010"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "file": "model.safetensors",
+          "sha256": "f488f12b1b453290df4b45c1ec803c423ccb35cee8a958d5714942cb74673638",
+          "size_bytes": 172,
+          "format": "safetensors",
+          "integrity": "TAMPERED",
+          "format_metadata": {
+            "header_bytes": 148,
+            "tensor_count": 1,
+            "metadata": {
+              "format": "pt",
+              "author": "trusted-vendor",
+              "license": "apache-2.0"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "package": "unsafe_pickle_checkpoint",
+      "model_name": "legacy-classifier",
+      "version": "0.4.0",
+      "format": "pickle",
+      "integrity": "UNPINNED",
+      "risk_level": "CRITICAL",
+      "decision": "BLOCK",
+      "finding_codes": [
+        "INCOMPLETE_PROVENANCE",
+        "UNPINNED_ARTIFACT",
+        "UNSAFE_PICKLE_OPCODE"
+      ],
+      "findings": [
+        {
+          "code": "INCOMPLETE_PROVENANCE",
+          "severity": "MEDIUM",
+          "detail": "model_card.json missing required fields: license, training_data_summary, evaluation_summary, security_contact",
+          "framework": [
+            "NIST AI RMF MAP 4.1",
+            "EU AI Act Art. 53"
+          ]
+        },
+        {
+          "code": "UNSAFE_PICKLE_OPCODE",
+          "severity": "CRITICAL",
+          "detail": "weights.pkl static disassembly found dangerous callables: os.system",
+          "framework": [
+            "OWASP LLM03",
+            "MITRE ATLAS AML.T0010"
+          ]
+        },
+        {
+          "code": "UNPINNED_ARTIFACT",
+          "severity": "MEDIUM",
+          "detail": "unsafe_pickle_checkpoint/weights.pkl is not pinned in manifest.lock.json",
+          "framework": [
+            "NIST AI RMF MANAGE 4.1"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "file": "weights.pkl",
+          "sha256": "8db26629b9e6b4705fda6656dd54964023a0a184b4233470fa1417c58a2ccd19",
+          "size_bytes": 33,
+          "format": "pickle",
+          "integrity": "UNPINNED",
+          "format_metadata": {
+            "is_valid_pickle": true,
+            "opcode_count": 6,
+            "exec_opcodes": [
+              "REDUCE"
+            ],
+            "dangerous_callables": [
+              "os.system"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

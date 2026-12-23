@@ -1,0 +1,9 @@
+{
+  "schema": "ai-sbom-manifest/v1",
+  "artifacts": {
+    "clean_llm_safetensors/model.safetensors": "b53b16049487607b4086e335277752df3484e8b1d038c0c28fc9fe1582847b69",
+    "clean_edge_gguf/edge-2b-q4.gguf": "709e17d734b95827a8de68165b2b7e5680b4a101c32c0c89b7b04439a0498a57",
+    "tampered_weights_drift/model.safetensors": "202fe98eee739a3f58f44f863dd726d227d5641e1deafa6fdadd9662017b949a",
+    "poisoned_chat_template/model.safetensors": "9047d2a0581359c601cbf2439eeb65af4aef14975545c3bd51086290ebd3f434"
+  }
+}

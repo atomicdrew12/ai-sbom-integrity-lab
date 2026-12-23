@@ -1,0 +1,9 @@
+{
+  "model_name": "vendor-guard-3b",
+  "version": "3.1.0",
+  "author": "trusted-vendor",
+  "license": "apache-2.0",
+  "training_data_summary": "Curated enterprise text.",
+  "evaluation_summary": "Vendor red-team passed.",
+  "security_contact": "psirt@example.org"
+}

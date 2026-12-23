@@ -1,0 +1,213 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "metadata": {
+    "timestamp": "2026-12-23T17:17:21.762023+00:00",
+    "tools": [
+      {
+        "name": "ai-sbom-integrity-lab",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "name": "edge-2b-q4",
+      "version": "1.0.0",
+      "author": "edge-ai-lab",
+      "licenses": [
+        {
+          "license": {
+            "id": "mit"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "709e17d734b95827a8de68165b2b7e5680b4a101c32c0c89b7b04439a0498a57"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ai:format",
+          "value": "gguf-v3"
+        },
+        {
+          "name": "ai:integrity_status",
+          "value": "VERIFIED"
+        },
+        {
+          "name": "ai:gate_decision",
+          "value": "APPROVE"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "open-chat-7b",
+      "version": "1.2.0",
+      "author": "open-weights-org",
+      "licenses": [
+        {
+          "license": {
+            "id": "apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b53b16049487607b4086e335277752df3484e8b1d038c0c28fc9fe1582847b69"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ai:format",
+          "value": "safetensors"
+        },
+        {
+          "name": "ai:integrity_status",
+          "value": "VERIFIED"
+        },
+        {
+          "name": "ai:gate_decision",
+          "value": "APPROVE"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "community-helper-4b",
+      "version": "0.9.1",
+      "author": "community-fine-tune",
+      "licenses": [
+        {
+          "license": {
+            "id": "mit"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9047d2a0581359c601cbf2439eeb65af4aef14975545c3bd51086290ebd3f434"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ai:format",
+          "value": "safetensors"
+        },
+        {
+          "name": "ai:integrity_status",
+          "value": "VERIFIED"
+        },
+        {
+          "name": "ai:gate_decision",
+          "value": "BLOCK"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "fast-embed-v2",
+      "version": "2.0.1",
+      "author": "mirror-hub-user",
+      "licenses": [
+        {
+          "license": {
+            "id": "apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "07c87be93cf553caa96ebd4e177a10ece25eeec8af4ff4410bd81f3763cf611b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ai:format",
+          "value": "spoofed-pickle"
+        },
+        {
+          "name": "ai:integrity_status",
+          "value": "UNPINNED"
+        },
+        {
+          "name": "ai:gate_decision",
+          "value": "BLOCK"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "vendor-guard-3b",
+      "version": "3.1.0",
+      "author": "trusted-vendor",
+      "licenses": [
+        {
+          "license": {
+            "id": "apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f488f12b1b453290df4b45c1ec803c423ccb35cee8a958d5714942cb74673638"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ai:format",
+          "value": "safetensors"
+        },
+        {
+          "name": "ai:integrity_status",
+          "value": "TAMPERED"
+        },
+        {
+          "name": "ai:gate_decision",
+          "value": "BLOCK"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "name": "legacy-classifier",
+      "version": "0.4.0",
+      "author": "unknown-uploader",
+      "licenses": [
+        {
+          "license": {
+            "id": "UNKNOWN"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8db26629b9e6b4705fda6656dd54964023a0a184b4233470fa1417c58a2ccd19"
+        }
+      ],
+      "properties": [
+        {
+          "name": "ai:format",
+          "value": "pickle"
+        },
+        {
+          "name": "ai:integrity_status",
+          "value": "UNPINNED"
+        },
+        {
+          "name": "ai:gate_decision",
+          "value": "BLOCK"
+        }
+      ]
+    }
+  ]
+}

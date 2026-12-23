@@ -1,0 +1,70 @@
+{
+  "generated_at_utc": "2026-12-23T17:19:41.295734+00:00",
+  "total_checks": 12,
+  "passed": 12,
+  "failed": 0,
+  "pass_rate_pct": 100.0,
+  "false_positive_rate_pct": 0.0,
+  "checks": [
+    {
+      "id": "EV-01",
+      "description": "Clean SafeTensors approved with 0 findings",
+      "passed": true
+    },
+    {
+      "id": "EV-02",
+      "description": "Clean SafeTensors SHA-256 verified",
+      "passed": true
+    },
+    {
+      "id": "EV-03",
+      "description": "Clean GGUF v3 parsed and approved with 0 findings",
+      "passed": true
+    },
+    {
+      "id": "EV-04",
+      "description": "Clean GGUF SHA-256 verified",
+      "passed": true
+    },
+    {
+      "id": "EV-05",
+      "description": "Unsafe pickle checkpoint blocked via static opcode scan",
+      "passed": true
+    },
+    {
+      "id": "EV-06",
+      "description": "Incomplete model card provenance flagged",
+      "passed": true
+    },
+    {
+      "id": "EV-07",
+      "description": "Extension-spoofed .safetensors detected as pickle",
+      "passed": true
+    },
+    {
+      "id": "EV-08",
+      "description": "Extension-spoofed pickle dangerous callable blocked",
+      "passed": true
+    },
+    {
+      "id": "EV-09",
+      "description": "Tampered weights SHA-256 drift caught and blocked",
+      "passed": true
+    },
+    {
+      "id": "EV-10",
+      "description": "Poisoned Jinja chat template caught and blocked",
+      "passed": true
+    },
+    {
+      "id": "EV-11",
+      "description": "CycloneDX 1.6 AI-BOM contains all 6 components with SHA-256",
+      "passed": true
+    },
+    {
+      "id": "EV-12",
+      "description": "Zero false positives on clean baseline models",
+      "passed": true
+    }
+  ]
+}

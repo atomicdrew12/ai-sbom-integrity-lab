@@ -1,0 +1,9 @@
+{
+  "model_name": "fast-embed-v2",
+  "version": "2.0.1",
+  "author": "mirror-hub-user",
+  "license": "apache-2.0",
+  "training_data_summary": "Public embedding pairs.",
+  "evaluation_summary": "MTEB subset.",
+  "security_contact": "ops@example.org"
+}

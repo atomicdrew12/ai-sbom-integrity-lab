@@ -1,0 +1,9 @@
+{
+  "model_name": "edge-2b-q4",
+  "version": "1.0.0",
+  "author": "edge-ai-lab",
+  "license": "mit",
+  "training_data_summary": "Permissively licensed code and documentation.",
+  "evaluation_summary": "Benchmarked on latency and refusal accuracy.",
+  "security_contact": "sec@example.org"
+}

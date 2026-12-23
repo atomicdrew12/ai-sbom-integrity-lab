@@ -1,0 +1,9 @@
+{
+  "model_name": "open-chat-7b",
+  "version": "1.2.0",
+  "author": "open-weights-org",
+  "license": "apache-2.0",
+  "training_data_summary": "Public web corpus + synthetic instruction pairs (filtered).",
+  "evaluation_summary": "Evaluated on MMLU and internal safety suite.",
+  "security_contact": "security@example.org"
+}
